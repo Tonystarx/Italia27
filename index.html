@@ -222,7 +222,7 @@ footer{font-size:13px;color:var(--soft);text-align:center;padding:0 18px 32px}
 </section>
 <div id="days"></div>
 </main>
-<footer>Ticks are saved in this app on this phone only. Train times are tentative until booked.</footer>
+<footer>Swipe left or right to move between sections. Ticks are saved in this app on this phone only. Train times are tentative until booked.</footer>
 
 <script>
 {
@@ -378,6 +378,14 @@ const chips=[...document.querySelectorAll("nav a")];
 const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const id=en.target.id;chips.forEach(c=>c.classList.toggle("on",c.getAttribute("href")==="#"+id))}})},{rootMargin:"-40% 0px -55% 0px"});
 document.querySelectorAll("#map,#trains,#timeline,#todo,#days section").forEach(s=>io.observe(s));
 
+
+// Swipe left or right anywhere on the page to move to the next or previous section.
+const secs=chips.map(c=>document.querySelector(c.getAttribute("href"))).filter(Boolean);
+const curIdx=()=>{let i=0;const top=(document.querySelector("nav")?.getBoundingClientRect().bottom||0)+12;secs.forEach((s,k)=>{if(s.getBoundingClientRect().top<=top)i=k});return i};
+const goTo=i=>{if(i<0||i>=secs.length)return;const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;secs[i].scrollIntoView({behavior:calm?"auto":"smooth",block:"start"});chips.forEach((c,k)=>c.classList.toggle("on",k===i));chips[i].scrollIntoView({behavior:calm?"auto":"smooth",inline:"center",block:"nearest"})};
+let sx=0,sy=0,st=0,skip=false;
+addEventListener("touchstart",e=>{if(e.touches.length!==1){skip=true;return}const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();skip=!!e.target.closest("nav,.scroll,input,svg")},{passive:true});
+addEventListener("touchend",e=>{if(skip)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Date.now()-st>700||Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;goTo(curIdx()+(dx<0?1:-1))},{passive:true});
 addEventListener("claude:export",e=>e.detail.setRows("#list",all.map(i=>({Item:T[i][0],Details:T[i][1],When:T[i][3],Link:T[i][2]?L[T[i][2]][1]:"",Done:done[i]?"Yes":"No"}))));
 
 const start=d=>{load();if(d&&d.done&&!Object.keys(done).length)done=d.done;paint()};
