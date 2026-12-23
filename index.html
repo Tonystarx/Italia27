@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Italy trip cards</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Italy '27">
+<meta name="theme-color" content="#0e4a55">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#0b1517);--card:light-dark(#ffffff,#142124);--ink:light-dark(#14211f,#eef2ef);--soft:light-dark(#5a6663,#a9b6b2);--line:light-dark(#e4ddd0,#24363a);--band:light-dark(#0e4a55,#0c3a43);--on:#f3efe6;--acc:light-dark(#d9482a,#ff7552);--chip:light-dark(#eef3f1,#1b2c30);--land:light-dark(#efe8da,#1d3034);--go:light-dark(#0e5a68,#7fcbd8);--goB:light-dark(#e1f0f2,#123238);--see:light-dark(#c23e22,#ff8a6b);--seeB:light-dark(#fbe7e1,#3a1f18);--stay:light-dark(#7a5a0f,#e3bb5c);--stayB:light-dark(#f5ecd6,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Bodoni Moda',Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+a{color:var(--acc);font-weight:600}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:var(--on);padding:28px max(18px,env(safe-area-inset-left,0px)) 24px}
+header p{margin:0}
+.dates{font-size:15px;opacity:.85}
+header h1{font-size:40px;margin:6px 0 18px}
+.route{display:flex;align-items:flex-start;margin:0 0 20px}
+.route div{flex:1;text-align:center;position:relative;font-size:14px}
+.route div::before{content:"";position:absolute;top:7px;left:0;right:0;height:2px;background:#f3efe666}
+.route div:first-child::before{left:50%}.route div:last-child::before{right:50%}
+.route i{display:block;width:16px;height:16px;border-radius:50%;background:var(--on);margin:0 auto 6px;position:relative}
+.route b{display:block;font-size:15px}
+.prog{background:#ffffff1f;border-radius:14px;padding:14px 16px}
+.bar{height:8px;border-radius:4px;background:#ffffff33;margin:8px 0 10px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--on);border-radius:4px}
+.next{font-size:15px}
+</style>
+<header>
+<p class="dates">March 12–21, 2027 · two travelers · flights booked</p>
+<h1>Italy, day by day</h1>
+<div class="route">
+<div><i></i><b>Rome</b>2 nights</div>
+<div><i></i><b>Florence</b>3 nights</div>
+<div><i></i><b>Vicenza</b>2 nights</div>
+<div><i></i><b>Milan</b>1 night</div>
+</div>
+<div class="prog">
+<p><b id="count">0 of 0</b> bookings and to-dos done</p>
+<div class="bar"><span id="fill"></span></div>
+<p class="next" id="next"></p>
+</div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:8px;padding:10px 16px}
+nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;background:var(--chip);color:var(--ink);font-size:15px;font-weight:500;text-decoration:none}
+nav a.on{background:var(--acc);color:#fff}
+</style>
+<nav aria-label="Jump to a day"><div class="scroll" id="chips"></div></nav>
+
+<style>
+main{padding:16px 14px 40px;max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border-radius:20px;padding:20px 18px;box-shadow:0 1px 2px #0000000f,0 6px 18px #00000010}
+.k{font-size:14px;color:var(--acc);font-weight:600;margin:0}
+.card h2{font-size:30px;margin:6px 0 12px}
+.sleep{display:inline-flex;gap:8px;align-items:baseline;background:var(--chip);border-radius:12px;padding:8px 12px;font-size:15px;margin-bottom:14px}
+.sleep span{color:var(--soft);font-size:13px}
+.plan{margin:0;padding:0;list-style:none}
+.plan li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.plan li:last-child{border-bottom:1px solid var(--line)}
+.plan b{color:var(--acc);font-weight:600;font-size:14px;line-height:1.5}
+.todo h3{font-size:15px;margin:18px 0 4px;color:var(--soft);font-weight:600}
+.task{display:flex;gap:12px;align-items:flex-start;padding:8px 0;cursor:pointer}
+.task input{appearance:none;flex:none;width:26px;height:26px;margin:1px 0 0;border:2px solid var(--acc);border-radius:7px;display:grid;place-content:center;cursor:pointer}
+.task input:checked{background:var(--acc)}
+.task input:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.task input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.task div{font-size:16px}
+.task.done div{color:var(--soft)}.task.done strong{text-decoration:line-through}
+.when{display:inline-block;font-size:13px;font-weight:600;color:var(--acc);background:light-dark(#fbe7e1,#3a1f18);border-radius:6px;padding:1px 7px;margin-right:6px}
+.note{font-size:14px;color:var(--soft);margin:14px 0 0}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:4px}
+.fl div{background:var(--chip);border-radius:14px;padding:12px}
+.fl b{display:block;font-size:14px;color:var(--acc)}
+.fl p{margin:2px 0 0;font-size:15px}
+.fl small{color:var(--soft);font-size:13px}
+@media(max-width:430px){.fl{grid-template-columns:minmax(0,1fr)}header h1{font-size:36px}.route div{font-size:13px}}
+.map svg{display:block;width:100%;max-width:460px;height:auto;margin:4px auto 6px}
+.land{fill:var(--land);stroke:var(--line);stroke-width:1.5;stroke-linejoin:round}
+.leg{stroke:var(--acc);stroke-width:3.5;stroke-linecap:round}
+.trip{stroke:var(--acc);stroke-width:2.5;stroke-dasharray:5 5;stroke-linecap:round}
+.stop{fill:var(--acc);stroke:var(--card);stroke-width:2.5}
+.side{fill:var(--card);stroke:var(--acc);stroke-width:2.5}
+.n{fill:#fff;font:700 12px Inter,system-ui,sans-serif}
+.lab,.fly{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.nm{fill:var(--ink);font:600 14px Inter,system-ui,sans-serif}
+.dd{fill:var(--soft);font:500 12.5px Inter,system-ui,sans-serif}
+.fly{fill:var(--soft);font:italic 12.5px Inter,system-ui,sans-serif}
+.legend{list-style:none;margin:6px 0 0;padding:0}
+.legend a{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);font-weight:400;text-decoration:none;min-height:44px}
+.legend i{width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font:700 13px/26px Inter,system-ui,sans-serif;font-style:normal;text-align:center}
+.legend i.t{background:var(--card);border:2px dashed var(--acc);color:var(--acc);line-height:22px}
+.legend b{display:block;font-size:16px}
+.legend span{font-size:14px;color:var(--soft)}
+.ty{display:inline-flex;align-items:center;gap:6px;font:600 13px/1 Inter,system-ui,sans-serif;font-style:normal;border-radius:999px;padding:5px 10px 5px 8px;margin:0 6px 4px 0;white-space:nowrap}
+.ty::before{content:"";width:9px;height:9px;flex:none}
+.ty.go{background:var(--goB);color:var(--go)}.ty.go::before{background:var(--go);border-radius:2px;transform:rotate(45deg)}
+.ty.see{background:var(--seeB);color:var(--see)}.ty.see::before{background:var(--see);border-radius:50%}
+.ty.stay{background:var(--stayB);color:var(--stay)}.ty.stay::before{background:var(--stay);border-radius:2px}
+.ty.free{background:var(--chip);color:var(--soft)}.ty.free::before{border:2px solid var(--soft);border-radius:50%;width:7px;height:7px}
+.sum{margin:0 0 10px}
+.legend2{display:flex;flex-wrap:wrap;gap:4px;padding:2px 4px 14px;font-size:14px}
+.plan.typed li{border-left:4px solid transparent;padding-left:10px;margin-left:-14px}
+.plan.typed li.go{border-left-color:var(--go)}.plan.typed li.see{border-left-color:var(--see)}.plan.typed li.stay{border-left-color:var(--stay)}.plan.typed li.free{border-left-color:var(--line)}
+.plan.typed li.go b{color:var(--go)}.plan.typed li.stay b{color:var(--stay)}.plan.typed li.free b{color:var(--soft)}
+.plan.typed em.ty{display:flex;width:max-content;margin:0 0 4px}
+.prep{background:var(--chip);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.prep h3{margin:0 0 6px;font-size:15px;color:var(--ink)}
+.prep ul{margin:0;padding-left:20px}
+.prep li{font-size:15px;margin:3px 0}
+.tl-checks{background:var(--seeB);border-radius:14px;padding:12px 14px;margin:0 0 14px}
+.tl-checks h3{margin:0 0 6px;font-size:15px;color:var(--ink)}
+.tl-checks ul{margin:0;padding-left:20px}.tl-checks li{font-size:15px;margin:4px 0}
+.tl-key{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 12px}
+.tday{margin:18px 0 0}
+.tday h3{font:600 16px Inter,system-ui,sans-serif;margin:0 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+.tday .flex{font-size:15px;color:var(--soft);margin:0 0 6px}
+.tl{position:relative;padding-left:0}
+.tr{display:grid;grid-template-columns:78px 14px minmax(0,1fr);column-gap:10px;align-items:stretch}
+.tr .tm{font:600 13px/1.25 Inter,system-ui,sans-serif;text-align:right;padding-top:2px;color:var(--soft)}
+.tr .ln{position:relative;display:flex;justify-content:center}
+.tr .ln::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:var(--line)}
+.tr .bar{position:relative;width:12px;border-radius:6px;margin:2px 0}
+.tr .dot{position:relative;width:14px;height:14px;border-radius:50%;margin-top:3px;border:3px solid var(--card)}
+.tr .tx{font-size:15px;padding:0 0 8px}
+.tr .tx small{display:block;color:var(--soft);font-size:13px}
+.ev.go .bar,.ev.go .dot{background:var(--go)}.ev.see .bar,.ev.see .dot{background:var(--see)}.ev.stay .bar,.ev.stay .dot{background:var(--stay)}.ev.fly .bar,.ev.fly .dot{background:var(--soft)}
+.ev.est .bar{background-image:repeating-linear-gradient(0deg,#ffffff55 0 4px,transparent 4px 8px)}
+.gp .tx{display:flex;align-items:center}
+.gp .ln::before{background:repeating-linear-gradient(180deg,var(--soft) 0 3px,transparent 3px 7px);opacity:.6}
+.gchip{display:inline-block;font:600 13px/1.2 Inter,system-ui,sans-serif;border-radius:8px;padding:4px 8px;background:var(--chip);color:var(--soft)}
+.gchip.tight{background:var(--seeB);color:var(--see)}
+.gchip.ok{background:var(--stayB);color:var(--stay)}
+.gchip.roomy{background:var(--goB);color:var(--go)}
+footer{font-size:13px;color:var(--soft);text-align:center;padding:0 18px 32px}
+</style>
+<main id="list">
+<section class="card map" id="map">
+<p class="k">Route</p>
+<h2>Where you’ll be, day by day</h2>
+<svg viewBox="0 0 392 462" role="img" aria-label="Map of Italy showing the route: Rome, then Florence with a day trip to Pisa, then Vicenza with a day trip to Venice, then Milan">
+<path class="land" d="M13.1,52.8 L42.5,48.4 L58.9,28.6 L78.5,48.4 L88.3,26.4 L114.4,22.0 L127.5,8.8 L150.4,6.6 L183.1,0.0 L199.5,19.8 L232.2,26.4 L225.6,48.4 L235.4,66.0 L215.8,59.4 L189.7,72.6 L186.4,101.2 L189.7,127.6 L228.9,156.2 L248.5,206.8 L274.7,224.4 L310.6,228.8 L304.1,246.4 L346.6,268.4 L389.1,305.8 L382.6,321.2 L340.1,290.4 L323.7,316.8 L345.0,338.8 L323.7,369.6 L307.4,400.4 L295.9,389.4 L300.8,365.2 L294.3,312.4 L271.4,299.2 L251.8,281.6 L228.9,257.4 L189.7,237.6 L150.4,206.8 L127.5,180.4 L121.0,154.0 L111.2,134.2 L85.0,123.2 L58.9,129.8 L29.4,146.1 L13.1,127.6 L9.8,96.8 L6.5,70.4 Z"/>
+<path class="land" d="M189.7,409.2 L219.1,391.6 L294.3,387.2 L277.9,431.2 L281.2,457.6 L251.8,444.4 L196.2,418.0 Z"/>
+<path class="land" d="M58.9,264.0 L98.1,268.4 L104.6,312.4 L98.1,352.0 L75.2,360.8 L58.9,356.4 L62.1,303.6 L52.3,277.2 Z"/>
+<line class="leg" x1="192.9" y1="228.8" x2="152.0" y2="146.5"/>
+<line class="leg" x1="152.0" y1="146.5" x2="161.9" y2="68.2"/>
+<line class="leg" x1="161.9" y1="68.2" x2="84.7" y2="72.2"/>
+<line class="trip" x1="152.0" y1="146.5" x2="124.3" y2="148.7"/>
+<line class="trip" x1="161.9" y1="68.2" x2="187.4" y2="73.0"/>
+<circle class="stop" cx="192.9" cy="228.8" r="9"/><text class="n" x="192.9" y="232.8" text-anchor="middle">1</text>
+<text class="lab" x="204.9" y="232.8" text-anchor="start"><tspan class="nm">Rome</tspan><tspan class="dd" x="204.9" dy="14">Days 2–4</tspan></text>
+<circle class="stop" cx="152.0" cy="146.5" r="9"/><text class="n" x="152.0" y="150.5" text-anchor="middle">2</text>
+<text class="lab" x="164.0" y="150.5" text-anchor="start"><tspan class="nm">Florence</tspan><tspan class="dd" x="164.0" dy="14">Days 4–7</tspan></text>
+<circle class="side" cx="124.3" cy="148.7" r="5"/>
+<text class="lab" x="112.3" y="152.7" text-anchor="end"><tspan class="nm">Pisa</tspan><tspan class="dd" x="112.3" dy="14">Day 6</tspan></text>
+<circle class="stop" cx="161.9" cy="68.2" r="9"/><text class="n" x="161.9" y="72.2" text-anchor="middle">3</text>
+<text class="lab" x="161.9" y="38.2" text-anchor="middle"><tspan class="nm">Vicenza</tspan><tspan class="dd" x="161.9" dy="14">Days 7–9</tspan></text>
+<circle class="side" cx="187.4" cy="73.0" r="5"/>
+<text class="lab" x="198.4" y="89.0" text-anchor="start"><tspan class="nm">Venice</tspan><tspan class="dd" x="198.4" dy="14">Day 8</tspan></text>
+<circle class="stop" cx="84.7" cy="72.2" r="9"/><text class="n" x="84.7" y="76.2" text-anchor="middle">4</text>
+<text class="lab" x="72.7" y="88.2" text-anchor="end"><tspan class="nm">Milan</tspan><tspan class="dd" x="72.7" dy="14">Days 9–10</tspan></text>
+<text class="fly" x="204.9" y="268.8">Fly in Sat, Mar 13</text>
+<text class="fly" x="88.7" y="122.2" text-anchor="middle">Fly home Sun, Mar 21</text>
+</svg>
+<ul class="legend"><li><a href="#day-2"><i class="">1</i><div><b>Rome</b><span>Days 2–4 · Sat, Mar 13 – Mon, Mar 15 · 2 nights</span></div></a></li><li><a href="#day-4"><i class="">2</i><div><b>Florence</b><span>Days 4–7 · Mon, Mar 15 – Thu, Mar 18 · 3 nights</span></div></a></li><li><a href="#day-6"><i class="t">·</i><div><b>Pisa, day trip</b><span>Day 6 · Wed, Mar 17</span></div></a></li><li><a href="#day-7"><i class="">3</i><div><b>Vicenza and Caldogno</b><span>Days 7–9 · Thu, Mar 18 – Sat, Mar 20 · 2 nights</span></div></a></li><li><a href="#day-8"><i class="t">·</i><div><b>Venice, day trip</b><span>Day 8 · Fri, Mar 19</span></div></a></li><li><a href="#day-9"><i class="">4</i><div><b>Milan</b><span>Days 9–10 · Sat, Mar 20 – Sun, Mar 21 · 1 night</span></div></a></li></ul>
+<p class="note">Simplified outline; city positions are approximate. Solid line: moving with bags. Dashed: day trips. Tap a stop to jump to that day.</p>
+</section>
+<section class="card" id="glance">
+<p class="k">Flights</p>
+<h2>Booked</h2>
+<div class="fl">
+<div><b>Out · Fri 3/12</b><p>Orlando 7:50 PM → Rome 5:45 PM Sat</p><small>Via Frankfurt, 4h 55m layover</small></div>
+<div><b>Back · Sun 3/21</b><p>Milan 11:55 AM → Orlando 11:25 PM</p><small>Via Montreal, 4h 25m; US customs there</small></div>
+</div>
+<p class="note">Times are from the Dec 17 quote. Check them against your confirmation.</p>
+</section>
+<section class="card" id="trains">
+<p class="k">Trains · tentative</p>
+<h2>€199.60 for both of you</h2>
+<ul class="plan">
+<li><b>Mon 3/15</b><span>Rome → Florence, 2:30 PM</span></li>
+<li><b>Wed 3/17</b><span>Florence → Pisa 9:28 AM; back 2:32 PM</span></li>
+<li><b>Thu 3/18</b><span>Florence → Vicenza 10:20 AM, 1 change</span></li>
+<li><b>Fri 3/19</b><span>Vicenza → Venice 8:03 AM; back 5:10 PM</span></li>
+<li><b>Sat 3/20</b><span>Vicenza → Milan, 12:04 PM</span></li>
+<li><b>Sun 3/21</b><span>Malpensa Express: Cadorna 7:56 AM → Terminal 1 8:34 (or Centrale 7:54 → 8:48); €30, not in the €199.60</span></li>
+</ul>
+<p class="note">Fares from Trenitalia’s site on Dec 19. The cheap fast-train fares can’t be changed or refunded. The Leonardo Express from Rome’s airport is listed on Day 2.</p>
+</section>
+<section class="card" id="timeline">
+<p class="k">Timeline · ground travel and plans</p>
+<h2>Is there enough time?</h2>
+<p class="note" style="margin:0 0 12px">Each day runs down a line drawn to scale. Bars are trains, sights and hotel steps; the dashed stretches between them are free time, labeled Tight (under 15 min), OK (15–44 min) or Roomy (45 min or more). Striped bars and “≈” times are my estimates, not bookings.</p>
+<div class="tl-key"><span class="ty go">Travel</span><span class="ty see">See</span><span class="ty stay">Hotel</span><span class="ty free">Flight</span></div>
+<div class="tl-checks"><h3>Check before you buy</h3><ul id="tlchecks"></ul></div>
+<div id="tldays"></div>
+</section>
+<section class="card todo" id="todo">
+<p class="k">Everything still open</p>
+<h2>What to book, and when</h2>
+<div id="groups"></div>
+</section>
+<div id="days"></div>
+</main>
+<footer>Ticks are saved in this app on this phone only. Train times are tentative until booked.</footer>
+
+<script>
+{
+const L={
+ tren:["trenitalia.com","https://www.trenitalia.com/en.html"],
+ leo:["Leonardo Express","https://www.trenitalia.com/en/services/leonardo-express.html"],
+ colo:["colosseo.it","https://colosseo.it/en/info/opening-times-and-tickets/"],
+ vat:["museivaticani.va","https://www.museivaticani.va/content/museivaticani/en.html"],
+ uff:["uffizi.it","https://uffizi.it/en/tickets"],
+ duomo:["tickets.duomo.firenze.it","https://tickets.duomo.firenze.it/en/product/tickets/brunelleschi-pass/3006/13344"],
+ acc:["booking guide","https://www.visittuscany.com/en/ideas/uffizi-and-accademia-tickets-and-booking/"],
+ pisa:["opapisa.it","https://opapisa.it/en/tickets/a-few-words-of-advice-before-you-buy-your-ticket"],
+ cen:["cenacolovinciano.org","https://cenacolovinciano.org/en/info/"],
+ olim:["teatrolimpicovicenza.it","https://www.teatrolimpicovicenza.it/en/visit/info-timetables"],
+ mxp:["malpensaexpress.it","https://www.malpensaexpress.it/en/lines-and-timetable/most-searched-lines/milano-centrale-malpensa-aeroporto-t1-route/"],
+ cda:["cda.ve.it","https://cda.ve.it/en"],
+ etias:["EU ETIAS page","https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/european-travel-information-authorisation-system_en"],
+ park:["flymco.com","https://flymco.com/parking-reservations/north-park-place-economy-lot/"]
+};
+const T={
+ "lodge-rome":["Book Rome lodging","By Termini, 2 nights (Sat–Mon)",null,"Now"],
+ "lodge-flo":["Book Florence lodging","By Santa Maria Novella station, 3 nights (Mon–Thu)",null,"Now"],
+ "lodge-vic":["Book Vicenza lodging","By the station, 2 nights (Thu–Sat)",null,"Now"],
+ "lodge-mil":["Book Milan lodging","1 night; near Cadorna or Centrale, where the Malpensa Express leaves",null,"Now"],
+ "train-rf":["Train, Rome → Florence, 2:30 PM","Tentative; part of the €199.60 train total. Cheap fast-train fares can’t be changed or refunded","tren","Book now"],
+ "train-fv":["Train, Florence → Vicenza, 10:20 AM","Tentative; 1 change; part of the €199.60 train total","tren","Book now"],
+ "train-vm":["Train, Vicenza → Milan, 12:04 PM","Tentative; part of the €199.60 train total","tren","Book now"],
+ "hosts":["Ask the Vicenza hosts","Station pickup or help with bags",null,"Now"],
+ "supper":["The Last Supper, if wanted","Jan–Apr 2027 sales opened Dec 10; check for March slots","cen","Now"],
+ "vatican":["Vatican Museums","Only official seller is tickets.museivaticani.va","vat","Book early"],
+ "uffizi":["Uffizi","Timed entry","uff","Book early"],
+ "dome":["Brunelleschi Pass with a Dome time","Can’t be changed or refunded; bring ID","duomo","Book early"],
+ "accad":["Accademia, about 4:00 PM","Timed entry; open until 6:50 PM","acc","Book early"],
+ "tower":["Leaning Tower, about 11:30 AM–12:30 PM","€20 each, no reduced fare; leave time to catch the 2:32 PM train","pisa","Book early"],
+ "colo":["Colosseum, Forum and Palatine","Timed entry; sales open 30 days ahead","colo","Fri, Feb 12"],
+ "etias":["Check ETIAS","Not in operation; no start date yet","etias","Week before"],
+ "venfee":["Check the Venice fee","3/19 isn’t on the city’s 2027 fee list (March fee days are 26–29)","cda","Week before"],
+ "checkin-out":["Check in online, outbound","When the airline opens check-in",null,"Day before"],
+ "checkin-back":["Check in online, return","When the airline opens check-in",null,"Day before"],
+ "park":["Decide where to park","Airport economy lot is $14 per 24 hours, or a cheaper lot nearby","park",""],
+ "pack":["Pack","Passports, one checked bag each",null,""],
+ "leo":["Leonardo Express","€14 each; tap a contactless card at the gate","leo","Day of"],
+ "hold":["Ask the Rome hotel","To hold bags after checkout",null,""],
+ "pisa-tr":["Pisa trains, 9:28 AM out, 2:32 PM back","Tentative; part of the €199.60 train total","tren","Book now"],
+ "porter":["Optional porter","Florence station, 9 AM–7 PM",null,""],
+ "ven-tr":["Venice trains, 8:03 AM out, 5:10 PM back","Tentative; part of the €199.60 train total","tren","Book now"],
+ "olim":["Teatro Olimpico","€12 each; no reservation needed","olim","Day of"],
+ "mxp":["Malpensa Express, 7:56 AM from Cadorna","€15 each, €30 for both; fixed fare, good on any train that day, so no need to buy early","mxp","Day of"],
+ "drive":["Plan the late drive","You’ll get home around 2 AM",null,""]
+};
+const G=[
+ ["Now",["lodge-rome","lodge-flo","lodge-vic","lodge-mil","train-rf","pisa-tr","train-fv","ven-tr","train-vm","hosts","supper"]],
+ ["As soon as you can",["vatican","uffizi","dome","accad","tower"]],
+ ["Friday, February 12",["colo"]],
+ ["Week before",["etias","venfee"]],
+ ["Day before or on the day",["checkin-out","checkin-back","park","leo","olim","mxp"]]
+];
+const D=[
+ ["Fri, Mar 12","Jacksonville → Orlando","Fly out tonight","On the plane",[["About 2:00 PM","Leave Jacksonville; drive to Orlando airport (about 2.5 hours, estimate)","go"],["About 4:30 PM","Park in the economy lot; shuttle to the terminal","go"],["7:50 PM","Depart Orlando for Frankfurt (Discover / Lufthansa / United)","go"]],["checkin-out","park","pack","etias"],"Times assume about 3 hours at the airport before an international flight.",["Passports for both of you","Checked bags packed, one each","Online check-in done"]],
+ ["Sat, Mar 13","Frankfurt → Rome","Arrive in Rome","Rome, by Termini",[["Morning","Connect in Frankfurt (4h 55m layover)","go"],["5:45 PM","Land at Rome Fiumicino","go"],["About 6:30 PM","Leonardo Express to Roma Termini (32 min)","go"],["Evening","Walk to the hotel and check in; easy dinner nearby","stay"]],["lodge-rome","leo"],"The Termini porter service runs 9 AM to 7 PM, so it likely won’t be available when you arrive.",["Passports","Contactless card for the Leonardo Express gate","Rome hotel address and confirmation"]],
+ ["Sun, Mar 14","Rome","Ancient Rome","Rome, by Termini",[["Morning","Colosseum at your timed slot","see"],["Midday","Roman Forum and Palatine Hill (same ticket)","see"],["Afternoon","Pantheon and Trevi Fountain","see"],["Evening","Free","free"]],["colo"],"The Vatican Museums are closed on Sundays, so they’re on Monday. Feb 12 is March 14 minus 30 days.",["Colosseum, Forum and Palatine tickets with your time slot","Shoes for a full day on foot"]],
+ ["Mon, Mar 15","Rome → Florence","Vatican, then Florence","Florence, by the station",[["Early","Check out; leave bags at the hotel","stay"],["8:00 AM","Vatican Museums and Sistine Chapel","see"],["About 1:30 PM","Back to the hotel for bags; walk to Termini","stay"],["2:30 PM","Frecciarossa to Florence (about 1h 40m, direct; tentative)","go"],["Evening","Check in near the station","stay"],["Evening","Walk to the Duomo","see"]],["vatican","train-rf","lodge-flo","hold"],"High-speed fares usually rise closer to the date.",["Bags packed before breakfast; checkout","Vatican tickets for 8:00 AM","Train tickets for 2:30 PM","Florence hotel address and confirmation"]],
+ ["Tue, Mar 16","Florence","Uffizi and the Dome","Florence, by the station",[["Morning","Uffizi Gallery","see"],["Afternoon","Climb Brunelleschi’s Dome at your timed slot (463 steps, no lift)","see"],["Late afternoon","Baptistery and Giotto’s Bell Tower (same pass)","see"]],["uffizi","dome"],"The Bell Tower needs no reservation within the pass’s 3-day validity. Under-18s need an adult with them there.",["Uffizi tickets with your time","Brunelleschi Pass with your Dome time","ID for the Dome climb"]],
+ ["Wed, Mar 17","Florence + Pisa","Accademia and Pisa","Florence, by the station",[["9:28 AM","Train to Pisa Centrale (about 1 hour; tentative)","go"],["Late morning","Leaning Tower at your timed slot; Cathedral","see"],["2:32 PM","Train back to Florence (tentative)","go"],["About 4:00 PM","Accademia (Michelangelo’s David)","see"],["Sunset","Piazzale Michelangelo","see"]],["accad","tower","pisa-tr"],"The 9:28 AM train leaves too little time for the Accademia at opening, so it moves to the afternoon. March 2027 Tower hours aren’t posted yet.",["Pisa train tickets for 9:28 AM and 2:32 PM","Leaning Tower tickets with your time slot","Accademia tickets for about 4:00 PM"]],
+ ["Thu, Mar 18","Florence → Vicenza","On to Vicenza and Caldogno","Vicenza, by the station",[["Morning","Check out","stay"],["10:20 AM","Train from Florence to Vicenza (about 2h 12m, 1 change; tentative)","go"],["Afternoon","Check in near the station","stay"],["Evening","Caldogno with your hosts","free"]],["train-fv","lodge-vic","hosts","porter"],"This is the only leg with a change of trains. Leave extra time for the connection with bags.",["Bags packed; checkout","Train tickets for 10:20 AM; note where you change trains","Vicenza hotel address and confirmation","Your hosts’ phone number"]],
+ ["Fri, Mar 19","Vicenza + Venice","Venice for the day","Vicenza, by the station",[["8:03 AM","Train to Venezia Santa Lucia (45–49 min; tentative)","go"],["Day","Venice on foot and by water bus","see"],["5:10 PM","Train back to Vicenza (tentative)","go"]],["ven-tr","venfee"],"The city says its 2027 arrangements will be announced by December 31, 2026, so check again before you go.",["Venice train tickets for 8:03 AM and 5:10 PM","Shoes for a full day on foot"]],
+ ["Sat, Mar 20","Vicenza → Milan","Palladio, then Milan","Milan",[["Morning","Check out","stay"],["Morning","Teatro Olimpico (Palladio)","see"],["12:04 PM","Direct train to Milano Centrale (about 1h 41m; tentative)","go"],["Afternoon","Check in","stay"],["Afternoon","Duomo and Galleria Vittorio Emanuele II","see"],["Optional","The Last Supper (reservation required)","see"]],["train-vm","lodge-mil","supper","olim"],"For the Last Supper, extra tickets are released Wednesdays at noon.",["Bags packed; checkout","€24 for Teatro Olimpico tickets (€12 each, no booking)","Train tickets for 12:04 PM","Milan hotel address and confirmation","Last Supper tickets, if you booked them"]],
+ ["Sun, Mar 21","Milan → home","Home day","Home",[["Early","Check out","stay"],["7:56 AM","Malpensa Express from Milano Cadorna; arrives Terminal 1 at 8:34. From Centrale instead: 7:54 AM, arrives 8:48","go"],["11:55 AM","Depart Milan for Montreal (Air Canada / Lufthansa); US customs in Montreal","go"],["11:25 PM","Land in Orlando; shuttle to the parking lot","go"],["About 2:00 AM","Home (about 2.5 hours, estimate)","go"]],["mxp","checkin-back","drive"],"Arriving 8:34 gives about 3 hours 20 minutes before the 11:55 flight. Times are from the December timetable; the Centrale times may shift by a few minutes in March. Take whichever station is closer to where you stay.",["Passports","Bags packed the night before","Online check-in done","Malpensa Express tickets","Car keys and parking ticket"]]
+];
+const KEY="italy-2027-ticks";
+let done={};
+const load=()=>{try{done=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){done={}}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+const link=k=>k?` · <a href="${L[k][1]}" target="_blank" rel="noopener">${L[k][0]}</a>`:"";
+const task=(id,scope)=>{const [t,d,l,w]=T[id];return `<label class="task" data-id="${id}"><input type="checkbox" id="${scope}-${id}" data-id="${id}"><div>${w?`<span class="when">${w}</span>`:""}<strong>${t}.</strong> ${d}${link(l)}</div></label>`};
+const all=Object.keys(T);
+
+document.getElementById("groups").innerHTML=G.map(([g,ids])=>`<h3>${g}</h3>${ids.map(i=>task(i,"todo")).join("")}`).join("");
+const TY={go:"Travel",see:"See",stay:"Hotel",free:"Free"};
+const sum=plan=>{const c={go:0,see:0,stay:0};plan.forEach(p=>{if(p[2] in c)c[p[2]]++});return ["go","see","stay"].filter(k=>c[k]).map(k=>`<span class="ty ${k}">${TY[k]} · ${c[k]}</span>`).join("")};
+document.getElementById("days").innerHTML=`<div class="legend2"><span class="ty go">Travel</span><span class="ty see">See</span><span class="ty stay">Hotel</span><span class="ty free">Free</span></div>`+D.map(([date,where,title,sleep,plan,tasks,note,prep],i)=>`<section class="card" id="day-${i+1}" style="margin-bottom:16px">
+<p class="k">Day ${i+1} · ${date} · ${where}</p><h2>${title}</h2>
+<div class="sleep"><span>Sleep</span>${sleep}</div>
+<div class="sum">${sum(plan)}</div>
+<div class="prep"><h3>Get ready</h3><ul>${prep.map(p=>`<li>${p}</li>`).join("")}</ul></div>
+<ul class="plan typed">${plan.map(([t,x,k])=>`<li class="${k}"><b>${t}</b><span><em class="ty ${k}">${TY[k]}</em>${x}</span></li>`).join("")}</ul>
+<div class="todo"><h3>To book or do</h3>${tasks.map(id=>task(id,"d"+(i+1))).join("")}</div>
+<p class="note">${note}</p></section>`).join("");
+
+const TL=[
+ {d:"Day 1 · Fri, Mar 12",ev:[["14:00","16:30","Drive Jacksonville → Orlando airport","go",1],["16:30","17:00","Park in the economy lot; shuttle to the terminal","go",1],["19:50","","Flight leaves Orlando","fly",0]]},
+ {d:"Day 2 · Sat, Mar 13",ev:[["17:45","","Land at Rome Fiumicino","fly",0,"Bags and walk to the train"],["18:30","19:02","Leonardo Express to Termini (32 min)","go",1],["19:02","19:15","Walk to the hotel; check in","stay",1]]},
+ {d:"Day 3 · Sun, Mar 14",flex:"No fixed times yet. Colosseum, Forum and Palatine in the morning (choose the slot when sales open Fri, Feb 12); Pantheon and Trevi in the afternoon."},
+ {d:"Day 4 · Mon, Mar 15",ev:[["07:00","07:10","Check out; leave bags at the hotel","stay",1],["07:10","07:40","Metro or taxi to the Vatican","go",1],["08:00","11:00","Vatican Museums and Sistine Chapel","see",1,"","8:00 is your entry; the visit length is my estimate"],["12:45","13:15","Back to the Termini area","go",1,"Lunch"],["13:15","13:30","Collect bags","stay",1],["13:30","13:45","Walk to Termini","go",1],["14:30","16:10","Frecciarossa to Florence (≈1h 40m)","go",0],["16:10","16:25","Walk to the hotel; check in","stay",1]]},
+ {d:"Day 5 · Tue, Mar 16",flex:"No fixed times yet. Uffizi in the morning, then your Dome climb slot in the afternoon. Leave a long gap between the two when you book."},
+ {d:"Day 6 · Wed, Mar 17",ev:[["09:28","10:28","Train to Pisa Centrale (≈1 hour)","go",0],["10:28","10:55","Walk to the Piazza dei Miracoli","go",1],["11:30","12:00","Leaning Tower climb (about 30 min)","see",0,"","Your slot; 11:30 is a suggestion"],["12:00","13:30","Cathedral and lunch","see",1],["13:50","14:15","Walk back to Pisa Centrale","go",1],["14:32","15:32","Train to Florence (≈1 hour)","go",0],["15:32","15:50","Walk to the Accademia","go",1],["16:00","17:30","Accademia","see",1,"","4:00 is a suggestion; open until 6:50 PM"]]},
+ {d:"Day 7 · Thu, Mar 18",ev:[["09:45","10:00","Check out; walk to the station","stay",1],["10:20","12:32","Train to Vicenza, 1 change (≈2h 12m)","go",0,"","Check the connection time when you book"],["12:32","12:45","Walk to the hotel","go",1],["12:45","13:00","Drop bags; check-in time not known yet","stay",1]]},
+ {d:"Day 8 · Fri, Mar 19",ev:[["08:03","08:50","Train to Venezia Santa Lucia (45–49 min)","go",0],["17:10","17:57","Train back to Vicenza","go",0,"In Venice"]]},
+ {d:"Day 9 · Sat, Mar 20",ev:[["08:30","08:45","Check out; leave bags at the hotel","stay",1],["09:00","10:00","Teatro Olimpico (opens 9:00)","see",1],["11:15","11:45","Collect bags; walk to the station","stay",1],["12:04","13:45","Train to Milano Centrale (≈1h 41m)","go",0],["14:15","","Check in, Milan","stay",1,"Get to the Airbnb"]]},
+ {d:"Day 10 · Sun, Mar 21",ev:[["07:00","07:40","Check out; get to Cadorna","stay",1],["07:56","08:34","Malpensa Express to Terminal 1","go",0],["11:55","","Flight leaves Milan","fly",0,"Check-in, bags, security"],["23:25","","Land in Orlando","fly",0,"Flights via Montreal"],["23:45","24:15","Shuttle to the economy lot","go",1],["24:15","26:45","Drive home","go",1]]}
+];
+const mins=t=>{const [h,m]=t.split(":").map(Number);return h*60+m};
+const fmt=m=>{m=((m%1440)+1440)%1440;let h=Math.floor(m/60),mm=m%60,ap=h<12?"AM":"PM";h=h%12||12;return `${h}:${String(mm).padStart(2,"0")} ${ap}`};
+const dur=m=>m>=60?`${Math.floor(m/60)}h${m%60?" "+String(m%60).padStart(2,"0")+"m":""}`:`${m} min`;
+const rate=m=>m<15?["tight","Tight"]:m<45?["ok","OK"]:["roomy","Roomy"];
+const checks=[];
+document.getElementById("tldays").innerHTML=TL.map(day=>{
+ if(day.flex)return `<div class="tday"><h3>${day.d}</h3><p class="flex">${day.flex}</p></div>`;
+ let out="",prevEnd=null;
+ day.ev.forEach(([a,b,label,k,est,gapName,sub])=>{
+  const s0=mins(a),e0=b?mins(b):s0;
+  if(prevEnd!==null&&s0>prevEnd){
+   const g=s0-prevEnd,[c,word]=gapName?["",""]:rate(g);
+   const h=Math.max(26,Math.min(110,g*0.45));
+   out+=`<div class="tr gp" style="min-height:${h}px"><div class="tm"></div><div class="ln"></div><div class="tx"><span class="gchip ${c}">${gapName?gapName+" · ":word+" · "}${dur(g)}${gapName?"":" free"}</span></div></div>`;
+   if(c==="tight")checks.push(`${day.d.split(" · ")[1]}: only ${dur(g)} before “${label}”.`);
+  }
+  const d=e0-s0,h=d?Math.max(30,Math.min(150,d*0.8)):0;
+  out+=`<div class="tr ev ${k}${est?" est":""}" style="min-height:${d?h:24}px"><div class="tm">${est?"≈":""}${fmt(s0)}${d?`<br>${fmt(e0)}`:""}</div><div class="ln">${d?`<div class="bar" style="height:${h-4}px"></div>`:`<div class="dot"></div>`}</div><div class="tx">${label}${sub?`<small>${sub}</small>`:""}</div></div>`;
+  prevEnd=Math.max(prevEnd??e0,e0);
+ });
+ return `<div class="tday"><h3>${day.d}</h3><div class="tl">${out}</div></div>`;
+}).join("");
+const manual=[
+ "Wed 3/17: book the Leaning Tower no later than about 12:30 PM, so you can leave the Piazza by about 1:50 PM for the 2:32 PM train.",
+ "Wed 3/17: book the Accademia for 4:15 PM or later; 4:00 leaves only about 10 minutes after the walk from the station.",
+ "Thu 3/18: check how long the change of trains is before you buy; you’ll have bags.",
+ "Thu 3/18: you reach Vicenza about 12:30 PM; ask the hotel whether you can drop bags or check in early.",
+ "Mon 3/15: 8:00 AM Vatican entry, then about an hour at Termini before the 2:30 PM train. If you want longer in the Vatican, a later train is the thing to change."
+];
+document.getElementById("tlchecks").innerHTML=manual.map(x=>`<li>${x}</li>`).join("");
+document.getElementById("chips").innerHTML=`<a href="#map">Map</a><a href="#trains">Trains</a><a href="#timeline">Timeline</a><a href="#todo">To do</a>`+D.map(([date],i)=>`<a href="#day-${i+1}" data-day="${i+1}">${date.replace(", Mar","")}</a>`).join("");
+
+const paint=()=>{
+ document.querySelectorAll(".task").forEach(el=>{const on=!!done[el.dataset.id];el.classList.toggle("done",on);el.querySelector("input").checked=on});
+ const n=all.filter(i=>done[i]).length;
+ document.getElementById("count").textContent=`${n} of ${all.length}`;
+ document.getElementById("fill").style.width=(100*n/all.length)+"%";
+ const now=new Date();now.setHours(0,0,0,0);
+ const days=Math.round((new Date(2027,1,12)-now)/864e5);
+ const trip=Math.round((new Date(2027,2,12)-now)/864e5);
+ const open=G[0][1].filter(i=>!done[i]).length;
+ let msg=trip>0?`${trip} days to go. `:"";
+ if(open)msg+=`${open} “now” item${open>1?"s":""} still open. `;
+ if(!done.colo&&days>0)msg+=`Colosseum tickets open in ${days} day${days>1?"s":""} (Fri, Feb 12).`;
+ else if(!done.colo&&days<=0&&trip>0)msg+="Colosseum tickets are open: book them.";
+ document.getElementById("next").textContent=msg.trim()||"Everything’s booked.";
+ window.claude?.hot?.snapshot?.(()=>({done}));
+};
+document.addEventListener("change",e=>{const id=e.target.dataset?.id;if(!id)return;if(e.target.checked)done[id]=true;else delete done[id];save();paint()});
+
+const chips=[...document.querySelectorAll("nav a")];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const id=en.target.id;chips.forEach(c=>c.classList.toggle("on",c.getAttribute("href")==="#"+id))}})},{rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll("#map,#trains,#timeline,#todo,#days section").forEach(s=>io.observe(s));
+
+addEventListener("claude:export",e=>e.detail.setRows("#list",all.map(i=>({Item:T[i][0],Details:T[i][1],When:T[i][3],Link:T[i][2]?L[T[i][2]][1]:"",Done:done[i]?"Yes":"No"}))));
+
+const start=d=>{load();if(d&&d.done&&!Object.keys(done).length)done=d.done;paint()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>
