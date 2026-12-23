@@ -152,6 +152,15 @@ main{padding:16px 14px 40px;max-width:640px;margin:0 auto;display:flex;flex-dire
 .gchip.tight{background:var(--seeB);color:var(--see)}
 .gchip.ok{background:var(--stayB);color:var(--stay)}
 .gchip.roomy{background:var(--goB);color:var(--go)}
+.task.go input{border-color:var(--go)}.task.go input:checked{background:var(--go)}.task.go .when{color:var(--go);background:var(--goB)}
+.task.see input{border-color:var(--see)}.task.see input:checked{background:var(--see)}.task.see .when{color:var(--see);background:var(--seeB)}
+.task.stay input{border-color:var(--stay)}.task.stay input:checked{background:var(--stay)}.task.stay .when{color:var(--stay);background:var(--stayB)}
+.task input:checked::after{border-color:var(--card)}
+.task .ty{margin:0 6px 0 0;padding:2px 8px 2px 6px;font-size:12px;vertical-align:1px}
+.tgrp{display:flex;align-items:center;gap:8px;margin:20px 0 4px}
+.tgrp:first-child{margin-top:4px}
+.tgrp .ty{font-size:14px;padding:6px 12px 6px 10px;margin:0}
+.tgrp span.n{font-size:14px;color:var(--soft)}
 footer{font-size:13px;color:var(--soft);text-align:center;padding:0 18px 32px}
 </style>
 <main id="list">
@@ -216,7 +225,7 @@ footer{font-size:13px;color:var(--soft);text-align:center;padding:0 18px 32px}
 <div id="tldays"></div>
 </section>
 <section class="card todo" id="todo">
-<p class="k">Everything still open</p>
+<p class="k">Everything still open · by type, soonest first</p>
 <h2>What to book, and when</h2>
 <div id="groups"></div>
 </section>
@@ -297,10 +306,15 @@ let done={};
 const load=()=>{try{done=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){done={}}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
 const link=k=>k?` · <a href="${L[k][1]}" target="_blank" rel="noopener">${L[k][0]}</a>`:"";
-const task=(id,scope)=>{const [t,d,l,w]=T[id];return `<label class="task" data-id="${id}"><input type="checkbox" id="${scope}-${id}" data-id="${id}"><div>${w?`<span class="when">${w}</span>`:""}<strong>${t}.</strong> ${d}${link(l)}</div></label>`};
+const KIND={go:["train-rf","pisa-tr","train-fv","ven-tr","train-vm","hosts","leo","mxp","checkin-out","checkin-back","park","etias","venfee","porter","drive","pack"],see:["vatican","uffizi","dome","accad","tower","colo","supper","olim"],stay:["lodge-rome","lodge-flo","lodge-vic","lodge-mil","hold"]};
+const KOF={};Object.entries(KIND).forEach(([k,ids])=>ids.forEach(i=>KOF[i]=k));
+const KNAME={go:"Travel",see:"See",stay:"Hotel"};
+const task=(id,scope)=>{const [t,d,l,w]=T[id],k=KOF[id]||"go";return `<label class="task ${k}" data-id="${id}"><input type="checkbox" id="${scope}-${id}" data-id="${id}"><div>${scope==="todo"?"":`<em class="ty ${k}">${KNAME[k]}</em>`}${w?`<span class="when">${w}</span>`:""}<strong>${t}.</strong> ${d}${link(l)}</div></label>`};
 const all=Object.keys(T);
 
-document.getElementById("groups").innerHTML=G.map(([g,ids])=>`<h3>${g}</h3>${ids.map(i=>task(i,"todo")).join("")}`).join("");
+const RANK={"Now":0,"Book now":0,"Book early":1,"Fri, Feb 12":2,"Week before":3,"Day before":4,"Day of":5};
+const byWhen=(a,b)=>(RANK[T[a][3]]??6)-(RANK[T[b][3]]??6);
+document.getElementById("groups").innerHTML=["go","see","stay"].map(k=>{const ids=KIND[k].filter(i=>T[i]).sort(byWhen);return `<div class="tgrp"><span class="ty ${k}">${KNAME[k]}</span><span class="n">${ids.length} items</span></div>${ids.map(i=>task(i,"todo")).join("")}`}).join("");
 const TY={go:"Travel",see:"See",stay:"Hotel",free:"Free"};
 const sum=plan=>{const c={go:0,see:0,stay:0};plan.forEach(p=>{if(p[2] in c)c[p[2]]++});return ["go","see","stay"].filter(k=>c[k]).map(k=>`<span class="ty ${k}">${TY[k]} · ${c[k]}</span>`).join("")};
 document.getElementById("days").innerHTML=`<div class="legend2"><span class="ty go">Travel</span><span class="ty see">See</span><span class="ty stay">Hotel</span><span class="ty free">Free</span></div>`+D.map(([date,where,title,sleep,plan,tasks,note,prep],i)=>`<section class="card" id="day-${i+1}" style="margin-bottom:16px">
