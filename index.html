@@ -341,8 +341,10 @@ const fmt=m=>{m=((m%1440)+1440)%1440;let h=Math.floor(m/60),mm=m%60,ap=h<12?"AM"
 const dur=m=>m>=60?`${Math.floor(m/60)}h${m%60?" "+String(m%60).padStart(2,"0")+"m":""}`:`${m} min`;
 const rate=m=>m<15?["tight","Tight"]:m<45?["ok","OK"]:["roomy","Roomy"];
 const checks=[];
+const TLC=["Jacksonville → Orlando","Frankfurt → Rome","Rome → Rome","Rome → Florence","Florence → Florence, via Pisa","Florence → Vicenza","Vicenza → Vicenza","Vicenza → Vicenza, via Venice","Vicenza → Milan","Milan → Jacksonville"];
+TL.forEach((day,i)=>{day.h=`${day.d} · ${TLC[i]}`});
 document.getElementById("tldays").innerHTML=TL.map(day=>{
- if(day.flex)return `<div class="tday"><h3>${day.d}</h3><p class="flex">${day.flex}</p></div>`;
+ if(day.flex)return `<div class="tday"><h3>${day.h}</h3><p class="flex">${day.flex}</p></div>`;
  let out="",prevEnd=null;
  day.ev.forEach(([a,b,label,k,est,gapName,sub])=>{
   const s0=mins(a),e0=b?mins(b):s0;
@@ -356,7 +358,7 @@ document.getElementById("tldays").innerHTML=TL.map(day=>{
   out+=`<div class="tr ev ${k}${est?" est":""}" style="min-height:${d?h:24}px"><div class="tm">${est?"≈":""}${fmt(s0)}${d?`<br>${fmt(e0)}`:""}</div><div class="ln">${d?`<div class="bar" style="height:${h-4}px"></div>`:`<div class="dot"></div>`}</div><div class="tx">${label}${sub?`<small>${sub}</small>`:""}</div></div>`;
   prevEnd=Math.max(prevEnd??e0,e0);
  });
- return `<div class="tday"><h3>${day.d}</h3><div class="tl">${out}</div></div>`;
+ return `<div class="tday"><h3>${day.h}</h3><div class="tl">${out}</div></div>`;
 }).join("");
 const manual=[
  "Tue 3/16: book the Dome first, for 8:15–8:30 AM, then pick a Pisa train about an hour after the climb ends.",
