@@ -1,5 +1,5 @@
 // Keeps the trip page working offline. Change VERSION when you replace index.html.
-const VERSION = "italy-2027-v4";
+const VERSION = "italy-2027-v5";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
