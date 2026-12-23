@@ -381,8 +381,13 @@ document.querySelectorAll("#map,#trains,#timeline,#todo,#days section").forEach(
 
 // Swipe left or right anywhere on the page to move to the next or previous section.
 const secs=chips.map(c=>document.querySelector(c.getAttribute("href"))).filter(Boolean);
-const curIdx=()=>{let i=0;const top=(document.querySelector("nav")?.getBoundingClientRect().bottom||0)+12;secs.forEach((s,k)=>{if(s.getBoundingClientRect().top<=top)i=k});return i};
-const goTo=i=>{if(i<0||i>=secs.length)return;const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;secs[i].scrollIntoView({behavior:calm?"auto":"smooth",block:"start"});chips.forEach((c,k)=>c.classList.toggle("on",k===i));chips[i].scrollIntoView({behavior:calm?"auto":"smooth",inline:"center",block:"nearest"})};
+let lastGo={i:-1,t:0};
+const navH=()=>document.querySelector("nav")?.getBoundingClientRect().height||0;
+const curIdx=()=>{if(Date.now()-lastGo.t<1200)return lastGo.i;let i=0;const top=navH()+12;secs.forEach((s,k)=>{if(s.getBoundingClientRect().top<=top)i=k});return i};
+const goTo=i=>{if(i<0||i>=secs.length)return;const calm=matchMedia("(prefers-reduced-motion: reduce)").matches,b=calm?"auto":"smooth";lastGo={i,t:Date.now()};
+ window.scrollTo({top:secs[i].getBoundingClientRect().top+scrollY-navH()-8,behavior:b});
+ chips.forEach((c,k)=>c.classList.toggle("on",k===i));
+ const strip=chips[i].parentElement;strip.scrollTo({left:chips[i].offsetLeft-strip.clientWidth/2+chips[i].offsetWidth/2,behavior:b})};
 let sx=0,sy=0,st=0,skip=false;
 addEventListener("touchstart",e=>{if(e.touches.length!==1){skip=true;return}const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();skip=!!e.target.closest("nav,.scroll,input,svg")},{passive:true});
 addEventListener("touchend",e=>{if(skip)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Date.now()-st>700||Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;goTo(curIdx()+(dx<0?1:-1))},{passive:true});
